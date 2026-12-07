@@ -144,7 +144,8 @@
     </div>
 </footer>
 
-<script src="../assets/js/portal-data.js"></script>
+<script src="../assets/js/data/beranda-data.js"></script>
+<script src="../assets/js/data/galeri-data.js"></script>
 <script>
 (function () {
     const items = window.SATPOL_DATA.galeri;
@@ -170,7 +171,7 @@
         const list = activeCat === 'Semua' ? items : items.filter(x => x.kategori === activeCat);
         gridEl.innerHTML = list.map((item, idx) => `
             <div class="galeri-card" data-idx="${idx}">
-                <img src="${item.gambar}" alt="${item.judul}" loading="lazy">
+                <img src="${window.SATPOL_ASSET(item.gambar)}" alt="${item.judul}" loading="lazy">
                 <div class="galeri-caption">
                     <span class="badge badge-danger">${item.kategori}</span>
                     <h3>${item.judul}</h3>
@@ -182,7 +183,7 @@
         gridEl.querySelectorAll('.galeri-card').forEach((card, i) => {
             card.addEventListener('click', () => {
                 const item = list[i];
-                document.getElementById('lbImg').src = item.gambar;
+                document.getElementById('lbImg').src = window.SATPOL_ASSET(item.gambar);
                 document.getElementById('lbImg').alt = item.judul;
                 document.getElementById('lbTitle').textContent = item.judul;
                 document.getElementById('lbMeta').textContent = `${item.kategori} • ${item.tanggal}`;

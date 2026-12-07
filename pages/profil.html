@@ -262,7 +262,8 @@
 </footer>
 
 <!-- Script untuk Tab & Before-After -->
-<script src="../assets/js/portal-data.js"></script>
+<script src="../assets/js/data/beranda-data.js"></script>
+<script src="../assets/js/data/profil-data.js"></script>
 <script>
 function activateTab(tabName) {
     const tabLinks = document.querySelectorAll('.tab-link');
@@ -309,7 +310,7 @@ function openTab(evt, tabName) {
                 <div class="ba-compare">
                     <div class="ba-side sebelum">
                         <div class="ba-side-label"><i class="fa-solid fa-clock-rotate-left"></i> ${item.sebelum.judul}</div>
-                        <img src="${item.sebelum.foto}" alt="${item.sebelum.judul}">
+                        <img src="${window.SATPOL_ASSET(item.sebelum.foto)}" alt="${item.sebelum.judul}">
                         <div class="ba-side-body">
                             <p>${item.sebelum.deskripsi}</p>
                             <div class="ba-metrics">
@@ -319,7 +320,7 @@ function openTab(evt, tabName) {
                     </div>
                     <div class="ba-side sesudah">
                         <div class="ba-side-label"><i class="fa-solid fa-circle-check"></i> ${item.sesudah.judul}</div>
-                        <img src="${item.sesudah.foto}" alt="${item.sesudah.judul}">
+                        <img src="${window.SATPOL_ASSET(item.sesudah.foto)}" alt="${item.sesudah.judul}">
                         <div class="ba-side-body">
                             <p>${item.sesudah.deskripsi}</p>
                             <div class="ba-metrics">

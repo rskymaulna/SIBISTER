@@ -178,7 +178,8 @@
     </div>
 </footer>
 
-<script src="../assets/js/berita-data.js"></script>
+<script src="../assets/js/data/beranda-data.js"></script>
+<script src="../assets/js/data/berita-data.js"></script>
 <script>
 (function () {
     const daftar = window.SATPOL_BERITA || [];
@@ -197,7 +198,7 @@
     document.getElementById('artikelLokasi').textContent = artikel.lokasi;
 
     const imgEl = document.getElementById('artikelGambar');
-    imgEl.src = artikel.gambar;
+    imgEl.src = window.SATPOL_ASSET(artikel.gambar);
     imgEl.alt = artikel.judul;
 
     const isiEl = document.getElementById('artikelIsi');
@@ -224,7 +225,7 @@
         const li = document.createElement('li');
         li.innerHTML = `
             <a href="detail-berita.html?slug=${encodeURIComponent(item.slug)}" class="related-item">
-                <img src="${item.gambar}" alt="">
+                <img src="${window.SATPOL_ASSET(item.gambar)}" alt="">
                 <div>
                     <h4></h4>
                     <span class="tgl"><i class="fa-regular fa-calendar"></i> ${item.tanggal}</span>

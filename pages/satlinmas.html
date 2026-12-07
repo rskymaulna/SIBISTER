@@ -177,7 +177,8 @@
     </div>
 </footer>
 
-<script src="../assets/js/portal-data.js"></script>
+<script src="../assets/js/data/beranda-data.js"></script>
+<script src="../assets/js/data/operasional-data.js"></script>
 <script>
 (function () {
     const s = window.SATPOL_DATA.satlinmas;
@@ -212,7 +213,7 @@
 
     document.getElementById('gridKegiatan').innerHTML = s.kegiatan.map(k => `
         <div class="kegiatan-card">
-            <img src="${k.gambar}" alt="${k.judul}">
+            <img src="${window.SATPOL_ASSET(k.gambar)}" alt="${k.judul}">
             <div class="kegiatan-body">
                 <h3>${k.judul}</h3>
                 <div class="kegiatan-meta">

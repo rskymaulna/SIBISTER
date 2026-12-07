@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Berita & Kegiatan — SIBISTER | Satpol PP Fakfak</title>
+    <title>Berita &amp; Kegiatan — SIBISTER | Satpol PP Fakfak</title>
     <link rel="icon" type="image/png" href="../assets/images/logos/logo-satpol-pp.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="../assets/css/style.css">
@@ -75,181 +75,43 @@
 <!-- Breadcrumb -->
 <div class="breadcrumb">
     <div class="container">
-        <a href="../index.html">Beranda</a> <i class="fa-solid fa-chevron-right breadcrumb-sep"></i> <span>Berita & Kegiatan</span>
+        <a href="../index.html">Beranda</a> <i class="fa-solid fa-chevron-right breadcrumb-sep"></i> <span>Berita &amp; Kegiatan</span>
     </div>
 </div>
 
 <!-- Konten Halaman Berita -->
 <section class="page-berita container">
-    <h1><i class="fa-solid fa-newspaper"></i> Berita & Kegiatan</h1>
+    <h1><i class="fa-solid fa-newspaper"></i> Berita &amp; Kegiatan</h1>
 
     <!-- Filter & Pencarian -->
     <div class="filter-bar">
         <div class="filter-group">
-           
+            <select id="filterKategoriBerita">
+                <option value="">Semua Kategori</option>
+            </select>
         </div>
         <div class="filter-group">
-            <input type="text" placeholder="Cari berita...">
-            <button type="submit"><i class="fa-solid fa-magnifying-glass"></i> Cari</button>
+            <input type="text" id="cariBeritaInput" placeholder="Cari berita...">
+            <button type="button" id="cariBeritaBtn"><i class="fa-solid fa-magnifying-glass"></i> Cari</button>
         </div>
     </div>
 
     <div class="berita-wrapper">
         <!-- Daftar Berita -->
         <div class="berita-kiri">
-            <div class="berita-list-grid">
-
-                <!-- Berita 1 -->
-                <article class="berita-card-large">
-                    <a href="detail-berita.html?slug=penertiban-pkl-jl-dr-salasa">
-                        <img src="../assets/images/berita/penertiban-lapak-pkl.jpeg" alt="Penertiban PKL">
-                    </a>
-                    <div class="berita-content">
-                        <span class="berita-kategori">Patroli & Penertiban</span>
-                        <div class="berita-meta">
-                            <span><i class="fa-regular fa-calendar"></i> 24 Mei 2026</span>
-                            <span><i class="fa-solid fa-user"></i> Admin Satpol PP</span>
-                        </div>
-                        <h3><a href="detail-berita.html?slug=penertiban-pkl-jl-dr-salasa">Penertiban PKL di Jalan Dr. Salasa Berjalan Kondusif</a></h3>
-                        <p>Satpol PP Kabupaten Fakfak melaksanakan operasi penertiban pedagang kaki lima di sepanjang Jalan Dr. Salasa. Kegiatan berjalan lancar tanpa ada perlawanan dari para pedagang...</p>
-                        <a href="detail-berita.html?slug=penertiban-pkl-jl-dr-salasa" class="baca-selengkapnya">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </article>
-
-                <!-- Berita 2 -->
-                <article class="berita-card-large">
-                    <a href="detail-berita.html?slug=rakor-penegakan-perda">
-                        <img src="../assets/images/berita/penertiban-air-ilegal-tirta-pala.jpeg" alt="Rakor Perda">
-                    </a>
-                    <div class="berita-content">
-                        <span class="berita-kategori">Penegakan Perda</span>
-                        <div class="berita-meta">
-                            <span><i class="fa-regular fa-calendar"></i> 18 Mei 2025</span>
-                            <span><i class="fa-solid fa-user"></i> Admin Satpol PP</span>
-                        </div>
-                        <h3><a href="detail-berita.html?slug=rakor-penegakan-perda">Rapat Koordinasi Penegakan Perda dengan Instansi Terkait</a></h3>
-                        <p>Rapat koordinasi dibuka langsung oleh Kepala Satpol PP Kabupaten Fakfak, membahas langkah-langkah strategis dalam penegakan Peraturan Daerah yang belum optimal...</p>
-                        <a href="detail-berita.html?slug=rakor-penegakan-perda" class="baca-selengkapnya">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </article>
-
-                <!-- Berita 3 -->
-                <article class="berita-card-large">
-                    <a href="detail-berita.html?slug=peningkatan-kapasitas-personel">
-                        <img src="../assets/images/damkar/edukasi-armada-damkar-sp2-bomberay.jpeg" alt="Peningkatan Kapasitas">
-                    </a>
-                    <div class="berita-content">
-                        <span class="berita-kategori">Sosialisasi</span>
-                        <div class="berita-meta">
-                            <span><i class="fa-regular fa-calendar"></i> 16 Mei 2025</span>
-                            <span><i class="fa-solid fa-user"></i> Admin Satpol PP</span>
-                        </div>
-                        <h3><a href="detail-berita.html?slug=peningkatan-kapasitas-personel">Peningkatan Kapasitas Personel Satpol PP Fakfak</a></h3>
-                        <p>Sebanyak 85 personel Satpol PP Kabupaten Fakfak mengikuti pelatihan peningkatan kapasitas yang berlangsung selama 3 hari di Aula Kantor Bupati Fakfak...</p>
-                        <a href="detail-berita.html?slug=peningkatan-kapasitas-personel" class="baca-selengkapnya">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </article>
-
-                <!-- Berita 4 -->
-                <article class="berita-card-large">
-                    <a href="detail-berita.html?slug=patroli-malam-gabungan">
-                        <img src="../assets/images/berita/penertiban-lapak-pkl.jpeg" alt="Patroli Malam">
-                    </a>
-                    <div class="berita-content">
-                        <span class="berita-kategori">Patroli & Penertiban</span>
-                        <div class="berita-meta">
-                            <span><i class="fa-regular fa-calendar"></i> 10 Mei 2025</span>
-                            <span><i class="fa-solid fa-user"></i> Admin Satpol PP</span>
-                        </div>
-                        <h3><a href="detail-berita.html?slug=patroli-malam-gabungan">Patroli Malam Gabungan Jaga Keamanan Kota Fakfak</a></h3>
-                        <p>Satpol PP bersama Polres Fakfak dan Kodim Fakfak melaksanakan patroli malam gabungan di titik-titik rawan dan pusat keramaian guna menjaga keamanan dan ketertiban masyarakat...</p>
-                        <a href="detail-berita.html?slug=patroli-malam-gabungan" class="baca-selengkapnya">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </article>
-
-                <!-- Berita 5 -->
-                <article class="berita-card-large">
-                    <a href="detail-berita.html?slug=sosialisasi-perda-no-2-2023">
-                        <img src="../assets/images/berita/himbauan-arahan-penertiban.jpeg" alt="Sosialisasi Perda">
-                    </a>
-                    <div class="berita-content">
-                        <span class="berita-kategori">Sosialisasi</span>
-                        <div class="berita-meta">
-                            <span><i class="fa-regular fa-calendar"></i> 22 Mei 2025</span>
-                            <span><i class="fa-solid fa-user"></i> Admin Satpol PP</span>
-                        </div>
-                        <h3><a href="detail-berita.html?slug=sosialisasi-perda-no-2-2023">Sosialisasi Perda No.2 Tahun 2023 di Kelurahan Fakfak Tengah</a></h3>
-                        <p>Tim Satpol PP melaksanakan sosialisasi Peraturan Daerah Nomor 2 Tahun 2023 tentang Ketertiban Umum kepada warga masyarakat di Kelurahan Fakfak Tengah...</p>
-                        <a href="detail-berita.html?slug=sosialisasi-perda-no-2-2023" class="baca-selengkapnya">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </article>
-
-                <!-- Berita 6 -->
-                <article class="berita-card-large">
-                    <a href="detail-berita.html?slug=apel-pagi-pengarahan-pimpinan">
-                        <img src="../assets/images/berita/serah-terima-trantibum.jpeg" alt="Apel Pagi">
-                    </a>
-                    <div class="berita-content">
-                        <span class="berita-kategori">Kegiatan</span>
-                        <div class="berita-meta">
-                            <span><i class="fa-regular fa-calendar"></i> 20 Mei 2025</span>
-                            <span><i class="fa-solid fa-user"></i> Admin Satpol PP</span>
-                        </div>
-                        <h3><a href="detail-berita.html?slug=apel-pagi-pengarahan-pimpinan">Apel Pagi Pengarahan Pimpinan Satpol PP Kabupaten Fakfak</a></h3>
-                        <p>Apel pagi rutin dilaksanakan setiap hari Senin sebagai sarana pembinaan kedisiplinan dan penyampaian arahan pimpinan terkait kinerja minggu yang akan datang...</p>
-                        <a href="detail-berita.html?slug=apel-pagi-pengarahan-pimpinan" class="baca-selengkapnya">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </article>
-
-            </div>
-
-            <!-- Paginasi -->
-            <div class="paginasi">
-                <a href="#"><i class="fa-solid fa-angles-left"></i> Sebelumnya</a>
-            </div>
+            <div class="berita-list-grid" id="beritaListGrid"></div>
         </div>
 
         <!-- Sidebar -->
         <div class="berita-sidebar">
-            <!-- Berita Terbaru -->
             <div class="sidebar-box">
                 <h3><i class="fa-solid fa-fire"></i> Berita Terbaru</h3>
-                <ul class="berita-terbaru">
-                    <li>
-                        <a href="detail-berita.html?slug=patroli-penertiban-pkl-pusat-kota">Satpol PP Fakfak Gelar Patroli Penertiban PKL di Pusat Kota</a>
-                        <span class="tgl">26 Mei 2025</span>
-                    </li>
-                    <li>
-                        <a href="detail-berita.html?slug=sosialisasi-perda-no-2-2023">Sosialisasi Perda No.2 Tahun 2023 kepada Warga Fakfak Selatan</a>
-                        <span class="tgl">22 Mei 2025</span>
-                    </li>
-                    <li>
-                        <a href="detail-berita.html?slug=apel-pagi-pengarahan-pimpinan">Apel Pagi Pengarahan Pimpinan Satpol PP Kabupaten Fakfak</a>
-                        <span class="tgl">20 Mei 2025</span>
-                    </li>
-                    <li>
-                        <a href="detail-berita.html?slug=pengamanan-hari-jadi-fakfak">Persiapan Pengamanan Acara Hari Jadi Kabupaten Fakfak</a>
-                        <span class="tgl">15 Mei 2025</span>
-                    </li>
-                    <li>
-                        <a href="detail-berita.html?slug=evaluasi-bulanan-kinerja">Evaluasi Bulanan Kinerja Satpol PP Kabupaten Fakfak</a>
-                        <span class="tgl">10 Mei 2025</span>
-                    </li>
-                </ul>
+                <ul class="berita-terbaru" id="beritaTerbaruList"></ul>
             </div>
 
-            <!-- Kategori -->
             <div class="sidebar-box">
                 <h3><i class="fa-solid fa-folder-open"></i> Kategori</h3>
-                <ul class="kategori-list">
-                    <li><a href="#">Penegakan Perda <span>(12)</span></a></li>
-                    <li><a href="#">Patroli & Penertiban <span>(24)</span></a></li>
-                    <li><a href="#">Sosialisasi <span>(8)</span></a></li>
-                    <li><a href="#">Kegiatan <span>(15)</span></a></li>
-                    <li><a href="#">Pengumuman <span>(5)</span></a></li>
-                </ul>
-            </div>
-
+                <ul class="kategori-list" id="kategoriList"></ul>
             </div>
         </div>
     </div>
@@ -275,21 +137,21 @@
                     <li><a href="../index.html">Beranda</a></li>
                     <li><a href="profil.html">Profil</a></li>
                     <li><a href="berita.html">Berita</a></li>
-                    <li><a href="#">Kegiatan</a></li>
+                    <li><a href="galeri.html">Galeri</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <h4>Layanan</h4>
                 <ul>
-                    <li><a href="#">Informasi Perda</a></li>
-                    <li><a href="#">Pengaduan</a></li>
-                    <li><a href="#">Kontak</a></li>
+                    <li><a href="informasi-perda.html">Informasi Perda</a></li>
+                    <li><a href="pengaduan.html">Pengaduan</a></li>
+                    <li><a href="kontak.html">Kontak</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <h4>Media Sosial</h4>
                 <p>Ikuti kami di media sosial</p>
-                <p style="margin-top:10px;"><strong>SIBISTER Satpol PP Fakfak</strong></p>
+                <p class="fakfak-membara"><strong>SIBISTER Satpol PP Fakfak</strong></p>
             </div>
         </div>
         <div class="copyright">
@@ -298,28 +160,81 @@
     </div>
 </footer>
 
+<script src="../assets/js/data/beranda-data.js"></script>
+<script src="../assets/js/data/berita-data.js"></script>
 <script>
 (function () {
-    const filterInput = document.querySelector('.filter-bar input');
-    const filterBtn = document.querySelector('.filter-bar button');
-    const cards = Array.from(document.querySelectorAll('.berita-card-large'));
+    const daftar = window.SATPOL_BERITA || [];
+    const gridEl = document.getElementById('beritaListGrid');
+    const terbaruEl = document.getElementById('beritaTerbaruList');
+    const katListEl = document.getElementById('kategoriList');
+    const katSelect = document.getElementById('filterKategoriBerita');
+    const inputCari = document.getElementById('cariBeritaInput');
+    const btnCari = document.getElementById('cariBeritaBtn');
 
-    function applyFilter() {
-        const q = (filterInput ? filterInput.value : '').trim().toLowerCase();
-        cards.forEach(card => {
-            const text = card.textContent.toLowerCase();
-            card.style.display = (!q || text.includes(q)) ? '' : 'none';
+    const kategoriSet = [...new Set(daftar.map(b => b.kategori))];
+    kategoriSet.forEach(k => {
+        const opt = document.createElement('option');
+        opt.value = k;
+        opt.textContent = k;
+        katSelect.appendChild(opt);
+    });
+
+    terbaruEl.innerHTML = daftar.slice(0, 5).map(b => `
+        <li>
+            <a href="detail-berita.html?slug=${encodeURIComponent(b.slug)}">${b.judul}</a>
+            <span class="tgl">${b.tanggal}</span>
+        </li>
+    `).join('');
+
+    katListEl.innerHTML = kategoriSet.map(k => {
+        const count = daftar.filter(b => b.kategori === k).length;
+        return `<li><a href="#" data-kat="${k}">${k} <span>(${count})</span></a></li>`;
+    }).join('');
+
+    katListEl.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', e => {
+            e.preventDefault();
+            katSelect.value = a.dataset.kat;
+            render();
         });
+    });
+
+    function render() {
+        const q = (inputCari.value || '').trim().toLowerCase();
+        const kat = katSelect.value;
+        const filtered = daftar.filter(b =>
+            (!kat || b.kategori === kat) &&
+            (!q || `${b.judul} ${b.kategori} ${b.ringkasan} ${b.lokasi}`.toLowerCase().includes(q))
+        );
+
+        gridEl.innerHTML = filtered.length ? filtered.map(b => `
+            <article class="berita-card-large">
+                <a href="detail-berita.html?slug=${encodeURIComponent(b.slug)}">
+                    <img src="${window.SATPOL_ASSET(b.gambar)}" alt="${b.judul}" loading="lazy">
+                </a>
+                <div class="berita-content">
+                    <span class="berita-kategori">${b.kategori}</span>
+                    <div class="berita-meta">
+                        <span><i class="fa-regular fa-calendar"></i> ${b.tanggal}</span>
+                        <span><i class="fa-solid fa-user"></i> ${b.penulis}</span>
+                    </div>
+                    <h3><a href="detail-berita.html?slug=${encodeURIComponent(b.slug)}">${b.judul}</a></h3>
+                    <p>${b.ringkasan}</p>
+                    <a href="detail-berita.html?slug=${encodeURIComponent(b.slug)}" class="baca-selengkapnya">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </article>
+        `).join('') : '<p style="color:#777;padding:20px;">Berita tidak ditemukan untuk kata kunci tersebut.</p>';
     }
 
     const params = new URLSearchParams(window.location.search);
     const initialQ = params.get('q');
-    if (initialQ && filterInput) {
-        filterInput.value = initialQ;
-        applyFilter();
-    }
-    if (filterInput) filterInput.addEventListener('input', applyFilter);
-    if (filterBtn) filterBtn.addEventListener('click', (e) => { e.preventDefault(); applyFilter(); });
+    if (initialQ) inputCari.value = initialQ;
+
+    inputCari.addEventListener('input', render);
+    katSelect.addEventListener('change', render);
+    btnCari.addEventListener('click', render);
+    render();
 })();
 </script>
 <script src="../assets/js/topbar-clock.js" defer></script>

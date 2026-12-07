@@ -114,47 +114,30 @@
             </div>
         </div>
 
-        <div class="chart-grid-2">
-            <div class="panel-box" style="margin-bottom:0;">
-                <h2><i class="fa-solid fa-chart-pie"></i> Komposisi Status Kepegawaian</h2>
-                <div class="chart-canvas-wrap">
-                    <canvas id="chartStatus"></canvas>
-                </div>
-            </div>
-            <div class="panel-box" style="margin-bottom:0;">
-                <h2><i class="fa-solid fa-chart-column"></i> Sebaran Sampel Personel per Regu/Bidang</h2>
-                <div class="chart-canvas-wrap">
-                    <canvas id="chartRegu"></canvas>
-                </div>
+        <div class="panel-box">
+            <h2><i class="fa-solid fa-chart-pie"></i> Komposisi Status Kepegawaian</h2>
+            <div class="chart-canvas-wrap">
+                <canvas id="chartStatus"></canvas>
             </div>
         </div>
 
         <div class="panel-box">
-            <h2><i class="fa-solid fa-address-book"></i> Daftar Personel Publik</h2>
+            <h2><i class="fa-solid fa-chart-line"></i> Tabel Kinerja</h2>
             <div class="filter-controls">
-                <input type="text" id="cariPersonel" placeholder="Cari nama, pangkat, jabatan, atau regu...">
-                <select id="filterStatusPegawai">
-                    <option value="">Semua Status (ASN &amp; P3K)</option>
-                    <option value="ASN">ASN</option>
-                    <option value="P3K">P3K</option>
-                </select>
-                <select id="filterRegu">
-                    <option value="">Semua Regu / Bidang</option>
-                </select>
+                <input type="text" id="cariKinerja" placeholder="Cari indikator kinerja...">
             </div>
             <div class="data-table-wrap">
                 <table class="data-table">
                     <thead>
                         <tr>
                             <th>No</th>
-                            <th>Nama Lengkap</th>
-                            <th>Status</th>
-                            <th>Pangkat / Golongan</th>
-                            <th>Jabatan</th>
-                            <th>Regu / Bidang</th>
+                            <th>Indikator Kinerja Utama (IKU)</th>
+                            <th>Target</th>
+                            <th>Realisasi</th>
+                            <th style="min-width:170px;">Persentase Pencapaian</th>
                         </tr>
                     </thead>
-                    <tbody id="tabelPersonel"></tbody>
+                    <tbody id="tabelKinerjaPersonel"></tbody>
                 </table>
             </div>
         </div>
@@ -204,25 +187,16 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-<script src="../assets/js/portal-data.js"></script>
+<script src="../assets/js/data/kinerja-data.js"></script>
 <script>
 (function () {
     const ringkasan = window.SATPOL_DATA.personelRingkasan;
-    const daftar = window.SATPOL_DATA.personel;
+    const kinerja = window.SATPOL_DATA.kinerja || [];
 
     document.getElementById('kpiTotal').textContent = ringkasan.total;
     document.getElementById('kpiASN').textContent = ringkasan.asn;
     document.getElementById('kpiP3K').textContent = ringkasan.p3k;
     document.getElementById('kpiRegu').textContent = ringkasan.regu;
-
-    const reguList = [...new Set(daftar.map(x => x.regu))];
-    const reguSelect = document.getElementById('filterRegu');
-    reguList.forEach(r => {
-        const opt = document.createElement('option');
-        opt.value = r;
-        opt.textContent = r;
-        reguSelect.appendChild(opt);
-    });
 
     if (typeof Chart !== 'undefined') {
         new Chart(document.getElementById('chartStatus'), {
@@ -233,50 +207,34 @@
             },
             options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
         });
-
-        const reguCounts = reguList.map(r => daftar.filter(p => p.regu === r).length);
-        new Chart(document.getElementById('chartRegu'), {
-            type: 'bar',
-            data: {
-                labels: reguList,
-                datasets: [{ label: 'Jumlah Personel', data: reguCounts, backgroundColor: '#b30000', borderRadius: 6 }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
-            }
-        });
     }
 
-    function render() {
-        const q = document.getElementById('cariPersonel').value.toLowerCase();
-        const st = document.getElementById('filterStatusPegawai').value;
-        const rg = document.getElementById('filterRegu').value;
+    function renderKinerja() {
+        const q = document.getElementById('cariKinerja').value.toLowerCase();
+        const filtered = kinerja.filter(k => !q || k.iku.toLowerCase().includes(q));
 
-        const filtered = daftar.filter(p =>
-            (!st || p.status === st) &&
-            (!rg || p.regu === rg) &&
-            (!q || `${p.nama} ${p.pangkat} ${p.jabatan} ${p.regu}`.toLowerCase().includes(q))
-        );
-
-        document.getElementById('tabelPersonel').innerHTML = filtered.length ? filtered.map((p, i) => `
-            <tr>
-                <td>${i + 1}</td>
-                <td><strong>${p.nama}</strong></td>
-                <td><span class="badge ${p.status === 'ASN' ? 'badge-info' : 'badge-success'}">${p.status}</span></td>
-                <td>${p.pangkat}</td>
-                <td>${p.jabatan}</td>
-                <td>${p.regu}</td>
-            </tr>
-        `).join('') : '<tr><td colspan="6" style="text-align:center;color:#888;">Personel tidak ditemukan.</td></tr>';
+        document.getElementById('tabelKinerjaPersonel').innerHTML = filtered.length ? filtered.map((k, i) => {
+            const pct = Math.round((k.realisasi / k.target) * 1000) / 10;
+            const barW = Math.min(pct, 100);
+            return `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td><strong>${k.iku}</strong></td>
+                    <td>${k.target} ${k.satuan}</td>
+                    <td>${k.realisasi} ${k.satuan}</td>
+                    <td>
+                        <div style="display:flex;align-items:center;gap:10px;">
+                            <div class="progress-track"><div class="progress-fill ${pct >= 100 ? 'hijau' : ''}" style="width:${barW}%"></div></div>
+                            <strong>${pct}%</strong>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }).join('') : '<tr><td colspan="5" style="text-align:center;color:#888;">Indikator kinerja tidak ditemukan.</td></tr>';
     }
 
-    document.getElementById('cariPersonel').addEventListener('input', render);
-    document.getElementById('filterStatusPegawai').addEventListener('change', render);
-    document.getElementById('filterRegu').addEventListener('change', render);
-    render();
+    document.getElementById('cariKinerja').addEventListener('input', renderKinerja);
+    renderKinerja();
 })();
 </script>
 <script src="../assets/js/topbar-clock.js" defer></script>

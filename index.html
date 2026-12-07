@@ -94,36 +94,7 @@
 <!-- Statistik -->
 <section class="stats">
     <div class="container">
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
-                <div class="stat-text">
-                    <h3>272</h3>
-                    <p>Total Personel</p>
-                </div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon"><i class="fa-solid fa-calendar-days"></i></div>
-                <div class="stat-text">
-                    <h3>24</h3>
-                    <p>Jumlah Kegiatan (Tahun 2026)</p>
-                </div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon"><i class="fa-solid fa-clipboard-list"></i></div>
-                <div class="stat-text">
-                    <h3>12</h3>
-                    <p>Laporan Penindakan</p>
-                </div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon"><i class="fa-solid fa-comments"></i></div>
-                <div class="stat-text">
-                    <h3>8</h3>
-                    <p>Pengaduan Masyarakat</p>
-                </div>
-            </div>
-        </div>
+        <div class="stats-grid" id="berandaStatsGrid"></div>
     </div>
 </section>
 
@@ -176,49 +147,14 @@
             <h2 class="section-title" style="margin-bottom:0;">Berita & Kegiatan</h2>
             <a href="pages/berita.html" class="lihat-semua-inline">Lihat Semua <i class="fa-solid fa-arrow-right"></i></a>
         </div>
-        <div class="berita-grid">
-            <a href="pages/detail-berita.html?slug=penertiban-pkl-jl-dr-salasa" class="berita-card">
-                <img src="assets/images/berita/penertiban-lapak-pkl.jpeg" alt="Penertiban PKL">
-                <div class="berita-body">
-                    <h4>Penertiban PKL di Jalan Dr. Salasa Berjalan Kondusif</h4>
-                    <p class="tgl"><i class="fa-regular fa-calendar"></i> 24 Mei 2026</p>
-                </div>
-            </a>
-            <a href="pages/detail-berita.html?slug=serah-terima-tugas-trantibum" class="berita-card">
-                <img src="assets/images/berita/serah-terima-trantibum.jpeg" alt="Serah Terima Tugas Trantibum">
-                <div class="berita-body">
-                    <h4>Penyerahan Sekaligus Serahterima Tugas Anggota Trantibun Satpol PP Kabupaten Fakfak</h4>
-                    <p class="tgl"><i class="fa-regular fa-calendar"></i> 08 September 2026</p>
-                </div>
-            </a>
-            <a href="pages/detail-berita.html?slug=penanganan-krisis-air-bersih" class="berita-card">
-                <img src="assets/images/berita/penanganan-krisis-air.jpeg" alt="Penanganan Krisis Air Bersih">
-                <div class="berita-body">
-                    <h4>SatpolPP Kabupaten Fakfak Turut Dukung Penanganan Krisis Air Bersih</h4>
-                    <p class="tgl"><i class="fa-regular fa-calendar"></i> 05 September 2026</p>
-                </div>
-            </a>
-        </div>
+        <div class="berita-grid" id="berandaBeritaGrid"></div>
     </div>
 
     <!-- Sidebar -->
     <div class="sidebar">
         <div class="sidebar-widget">
             <h3>Info Terbaru <a href="pages/berita.html" class="lihat-semua-link">Lihat Semua <i class="fa-solid fa-arrow-right"></i></a></h3>
-            <ul class="berita-list">
-                <li>
-                    <a href="pages/detail-berita.html?slug=patroli-penertiban-pkl-pusat-kota">Satpol PP Fakfak Gelar Patroli Penertiban PKL di Pusat Kota</a>
-                    <span class="tgl">26 Mei 2025</span>
-                </li>
-                <li>
-                    <a href="pages/detail-berita.html?slug=sosialisasi-perda-no-2-2023">Sosialisasi Perda Nomor 2 Tahun 2023 tentang Ketertiban Umum</a>
-                    <span class="tgl">22 Mei 2025</span>
-                </li>
-                <li>
-                    <a href="pages/detail-berita.html?slug=apel-pagi-pengarahan-pimpinan">Appel Pagi Pengarahan Pimpinan Satpol PP Kabupaten Fakfak</a>
-                    <span class="tgl">20 Mei 2025</span>
-                </li>
-            </ul>
+            <ul class="berita-list" id="berandaInfoList"></ul>
         </div>
     </div>
 </section>
@@ -301,6 +237,52 @@
     </div>
 </footer>
 
+<script src="assets/js/data/beranda-data.js"></script>
+<script src="assets/js/data/berita-data.js"></script>
+<script>
+(function () {
+    const stats = (window.SATPOL_DATA && window.SATPOL_DATA.beranda && window.SATPOL_DATA.beranda.statistik) || [];
+    const statsEl = document.getElementById('berandaStatsGrid');
+    if (statsEl) {
+        statsEl.innerHTML = stats.map(s => `
+            <div class="stat-card">
+                <div class="stat-icon"><i class="${s.icon}"></i></div>
+                <div class="stat-text">
+                    <h3>${s.angka}</h3>
+                    <p>${s.label}</p>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    const semuaBerita = window.SATPOL_BERITA || [];
+    const beritaUtama = semuaBerita.filter(b => b.tipe === 'berita').slice(0, 3);
+    const infoTerbaru = semuaBerita.filter(b => b.tipe === 'info').slice(0, 3);
+
+    const beritaEl = document.getElementById('berandaBeritaGrid');
+    if (beritaEl) {
+        beritaEl.innerHTML = beritaUtama.map(b => `
+            <a href="pages/detail-berita.html?slug=${encodeURIComponent(b.slug)}" class="berita-card">
+                <img src="${window.SATPOL_ASSET(b.gambar)}" alt="${b.judul}">
+                <div class="berita-body">
+                    <h4>${b.judul}</h4>
+                    <p class="tgl"><i class="fa-regular fa-calendar"></i> ${b.tanggal}</p>
+                </div>
+            </a>
+        `).join('');
+    }
+
+    const infoEl = document.getElementById('berandaInfoList');
+    if (infoEl) {
+        infoEl.innerHTML = infoTerbaru.map(i => `
+            <li>
+                <a href="pages/detail-berita.html?slug=${encodeURIComponent(i.slug)}">${i.judul}</a>
+                <span class="tgl">${i.tanggal}</span>
+            </li>
+        `).join('');
+    }
+})();
+</script>
 <script src="assets/js/topbar-clock.js" defer></script>
 </body>
 </html>
