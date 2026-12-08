@@ -67,46 +67,22 @@
                         <li><a href="berita.html"><i class="fa-solid fa-newspaper"></i> Berita &amp; Kegiatan</a></li>
                     </ul>
                 </li>
-                <li><a href="damkar.html" class="active">Damkar</a></li>
+                <li>
+                    <a href="damkar.html" class="active">Damkar <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="damkar.html#ringkasan"><i class="fa-solid fa-gauge-high"></i> Ringkasan Damkar</a></li>
+                        <li><a href="damkar.html#kejadian"><i class="fa-solid fa-fire"></i> Kejadian Kebakaran</a></li>
+                        <li><a href="damkar.html#response"><i class="fa-solid fa-stopwatch"></i> Response Time</a></li>
+                        <li><a href="damkar.html#penyelamatan"><i class="fa-solid fa-life-ring"></i> Penyelamatan</a></li>
+                        <li><a href="damkar.html#anggota"><i class="fa-solid fa-helmet-safety"></i> Anggota Damkar</a></li>
+                        <li><a href="damkar.html#apd"><i class="fa-solid fa-vest"></i> Kesiapan &amp; APD</a></li>
+                        <li><a href="damkar.html#peta"><i class="fa-solid fa-map-location-dot"></i> Peta Kebakaran</a></li>
+                    </ul>
+                </li>
             </ul>
         </nav>
     </div>
 </header>
-
-<!-- SUB-MENU TAB BAR DAMKAR -->
-<div class="damkar-subnav">
-    <div class="container damkar-subnav-wrap">
-        <button type="button" class="damkar-scroll-btn left" id="btnScrollLeft" aria-label="Geser menu ke kiri">
-            <i class="fa-solid fa-chevron-left"></i>
-        </button>
-        <div class="damkar-subnav-inner" id="damkarTabScroll">
-            <button type="button" class="damkar-tab active" data-page="dashboardPage" onclick="showPage('dashboardPage')">
-                <i class="fa-solid fa-gauge-high"></i> Ringkasan
-            </button>
-            <button type="button" class="damkar-tab" data-page="kejadian" onclick="showPage('kejadian')">
-                <i class="fa-solid fa-fire"></i> Kejadian Kebakaran
-            </button>
-            <button type="button" class="damkar-tab" data-page="response" onclick="showPage('response')">
-                <i class="fa-solid fa-stopwatch"></i> Response Time
-            </button>
-            <button type="button" class="damkar-tab" data-page="penyelamatan" onclick="showPage('penyelamatan')">
-                <i class="fa-solid fa-life-ring"></i> Penyelamatan
-            </button>
-            <button type="button" class="damkar-tab" data-page="anggota" onclick="showPage('anggota')">
-                <i class="fa-solid fa-helmet-safety"></i> Anggota Damkar
-            </button>
-            <button type="button" class="damkar-tab" data-page="apd" onclick="showPage('apd')">
-                <i class="fa-solid fa-vest"></i> Kesiapan &amp; APD
-            </button>
-            <button type="button" class="damkar-tab" data-page="peta" onclick="showPage('peta')">
-                <i class="fa-solid fa-map-location-dot"></i> Peta Kebakaran
-            </button>
-        </div>
-        <button type="button" class="damkar-scroll-btn right" id="btnScrollRight" aria-label="Geser menu ke kanan">
-            <i class="fa-solid fa-chevron-right"></i>
-        </button>
-    </div>
-</div>
 
 <!-- Breadcrumb -->
 <div class="page-breadcrumb">
@@ -535,36 +511,53 @@ document.getElementById("tabelPeta").innerHTML = damkarPublicData.peta.map((x, i
     </tr>
 `).join("");
 
-function showPage(pageId) {
+const hashToPage = {
+    ringkasan: "dashboardPage",
+    kejadian: "kejadian",
+    response: "response",
+    penyelamatan: "penyelamatan",
+    anggota: "anggota",
+    apd: "apd",
+    peta: "peta"
+};
+
+function showPage(pageId, updateHash) {
     document.querySelectorAll(".damkar-page").forEach(p => p.classList.remove("active"));
-    document.querySelectorAll(".damkar-tab").forEach(t => t.classList.toggle("active", t.dataset.page === pageId));
     const el = document.getElementById(pageId);
     if (el) el.classList.add("active");
+
+    // Tutup menu mobile jika sedang terbuka
+    const headerNav = document.querySelector("header nav");
+    const toggleBtn = document.querySelector(".nav-toggle");
+    if (headerNav && headerNav.classList.contains("nav-open")) {
+        headerNav.classList.remove("nav-open");
+        if (toggleBtn) {
+            toggleBtn.setAttribute("aria-expanded", "false");
+            toggleBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        }
+    }
+
+    if (updateHash !== false) {
+        const key = Object.keys(hashToPage).find(k => hashToPage[k] === pageId);
+        if (key && window.location.hash !== "#" + key) {
+            history.replaceState(null, "", "#" + key);
+        }
+    }
+
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (pageId === "peta" && mapDamkar) {
         setTimeout(() => mapDamkar.invalidateSize(), 250);
     }
 }
 
-(function () {
-    const scroller = document.getElementById("damkarTabScroll");
-    const btnLeft = document.getElementById("btnScrollLeft");
-    const btnRight = document.getElementById("btnScrollRight");
-    if (!scroller || !btnLeft || !btnRight) return;
+function syncFromHash() {
+    const h = (window.location.hash || "").replace("#", "").toLowerCase();
+    const target = hashToPage[h] || "dashboardPage";
+    showPage(target, false);
+}
 
-    function updateArrows() {
-        const maxScroll = scroller.scrollWidth - scroller.clientWidth;
-        const canScroll = maxScroll > 2;
-        btnLeft.classList.toggle("visible", canScroll && scroller.scrollLeft > 4);
-        btnRight.classList.toggle("visible", canScroll && scroller.scrollLeft < maxScroll - 4);
-    }
-
-    btnLeft.addEventListener("click", () => scroller.scrollBy({ left: -200, behavior: "smooth" }));
-    btnRight.addEventListener("click", () => scroller.scrollBy({ left: 200, behavior: "smooth" }));
-    scroller.addEventListener("scroll", updateArrows, { passive: true });
-    window.addEventListener("resize", updateArrows);
-    updateArrows();
-})();
+window.addEventListener("hashchange", syncFromHash);
+syncFromHash();
 </script>
 <script src="../assets/js/topbar-clock.js" defer></script>
 </body>
