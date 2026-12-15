@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profil — SIBISTER | Satpol PP Fakfak</title>
+    <title>Profil - SIBISTER</title>
     <link rel="icon" type="image/png" href="../assets/images/logos/logo-satpol-pp.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="../assets/css/style.css">
@@ -142,11 +142,11 @@
 
             <h2>Nilai-Nilai Organisasi</h2>
             <ul>
-                <li><strong>T — Tanggung Jawab:</strong> Setiap anggota bertanggung jawab atas tugas dan kewenangannya.</li>
-                <li><strong>U — Unggul:</strong> Selalu berupaya memberikan kinerja terbaik dan berkualitas.</li>
-                <li><strong>G — Gotong Royong:</strong> Bekerja sama dan bersinergi antar sesama anggota maupun instansi lain.</li>
-                <li><strong>A — Akuntabel:</strong> Setiap tindakan dapat dipertanggungjawabkan secara hukum maupun moral.</li>
-                <li><strong>S — Santun:</strong> Melayani masyarakat dengan sopan, ramah, dan humanis.</li>
+                <li><strong>T: Tanggung Jawab:</strong> Setiap anggota bertanggung jawab atas tugas dan kewenangannya.</li>
+                <li><strong>U: Unggul:</strong> Selalu berupaya memberikan kinerja terbaik dan berkualitas.</li>
+                <li><strong>G: Gotong Royong:</strong> Bekerja sama dan bersinergi antar sesama anggota maupun instansi lain.</li>
+                <li><strong>A: Akuntabel:</strong> Setiap tindakan dapat dipertanggungjawabkan secara hukum maupun moral.</li>
+                <li><strong>S: Santun:</strong> Melayani masyarakat dengan sopan, ramah, dan humanis.</li>
             </ul>
         </div>
 
@@ -156,33 +156,7 @@
             <img src="../assets/images/profil/struktur-organisasi.jpeg" alt="struktur" class="struktur-img">
 
             <h2>Pejabat Struktural</h2>
-            <div class="pejabat-grid">
-                <div class="pejabat-card">
-                    <img src="https://picsum.photos/id/1005/120/150" alt="Kepala Satpol PP">
-                    <h4>Anggelina Sirfefa, S.S.T.P.,M.Si.</h4>
-                    <p><strong>Kepala Satpol PP</strong></p>
-                </div>
-                <div class="pejabat-card">
-                    <img src="https://picsum.photos/id/1006/120/150" alt="Sekretaris">
-                    <h4>[Nama Sekretaris], S.Sos.</h4>
-                    <p><strong>Sekretaris</strong></p>
-                </div>
-                <div class="pejabat-card">
-                    <img src="https://picsum.photos/id/1012/120/150" alt="Kasi Penegakan">
-                    <h4></h4>
-                    <p><strong>Kasi Penegakan Perda</strong></p>
-                </div>
-                <div class="pejabat-card">
-                    <img src="https://picsum.photos/id/1027/120/150" alt="Kasi Ketertiban">
-                    <h4>[Nama Kasi 2]</h4>
-                    <p><strong>Kasi Ketertiban Umum</strong></p>
-                </div>
-                <div class="pejabat-card">
-                    <img src="https://picsum.photos/id/1025/120/150" alt="Kasi Perlindungan">
-                    <h4>[Nama Kasi 3]</h4>
-                    <p><strong>Kasi Perlindungan Masyarakat</strong></p>
-                </div>
-            </div>
+            <div class="pejabat-grid" id="pejabatGrid"></div>
         </div>
 
         <!-- === TUGAS & FUNGSI === -->
@@ -220,8 +194,8 @@
 
         <!-- === DOKUMENTASI SEBELUM & SESUDAH (MODULAR) === -->
         <div class="tab-pane" id="before-after">
-            <h2><i class="fa-solid fa-images"></i> Pembanding Data &amp; Dokumentasi (Sebelum vs Sesudah)</h2>
-            <p>Modul perbandingan fleksibel untuk menampilkan perkembangan hasil penertiban lapangan, pemulihan fasilitas, maupun peningkatan kinerja operasional Satpol PP Kabupaten Fakfak.</p>
+            <h2><i class="fa-solid fa-images"></i> Dokumentasi Sebelum &amp; Sesudah</h2>
+            <p>Perbandingan kondisi sebelum dan sesudah kegiatan penertiban lapangan, penanganan fasilitas, dan peningkatan layanan Satpol PP Kabupaten Fakfak.</p>
             <div class="ba-filter" id="baFilter"></div>
             <div id="baContainer"></div>
         </div>
@@ -234,7 +208,7 @@
     <div class="container">
         <div class="footer-grid">
             <div class="footer-col">
-                <h4>SIBISTER — Satpol PP Fakfak</h4>
+                <h4>SIBISTER Satpol PP Fakfak</h4>
                 <p>Menegakkan Perda, Mewujudkan Ketertiban Umum</p>
                 <div class="social-links">
                     <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
@@ -267,7 +241,7 @@
             </div>
         </div>
         <div class="copyright">
-            © 2026 SIBISTER — Satuan Polisi Pamong Praja Kabupaten Fakfak. All Rights Reserved.
+            © 2026 SIBISTER Satpol PP Kabupaten Fakfak.
         </div>
     </div>
 </footer>
@@ -292,6 +266,19 @@ function openTab(evt, tabName) {
 }
 
 (function () {
+    const pejabatEl = document.getElementById('pejabatGrid');
+    const pejabatList = (window.SATPOL_DATA && window.SATPOL_DATA.pejabatStruktural) || [];
+    if (pejabatEl && pejabatList.length) {
+        pejabatEl.innerHTML = pejabatList.map(p => `
+            <div class="pejabat-card">
+                <div class="pejabat-avatar"><i class="fa-solid fa-user-tie"></i></div>
+                <h4>${p.nama}</h4>
+                <p><strong>${p.jabatan}</strong></p>
+                <p style="font-size:12px;color:#666;margin-top:4px;">${p.golongan}</p>
+            </div>
+        `).join('');
+    }
+
     const data = (window.SATPOL_DATA && window.SATPOL_DATA.beforeAfter) || [];
     const cats = ['Semua', ...new Set(data.map(x => x.kategori))];
     let activeCat = 'Semua';

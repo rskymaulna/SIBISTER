@@ -1,5 +1,5 @@
 /**
- * DATA BERITA & INFO TERBARU — SIBISTER Satpol PP Kabupaten Fakfak
+ * DATA BERITA & INFO TERBARU - SIBISTER Satpol PP Kabupaten Fakfak
  * Cara menambah berita: tambahkan 1 objek baru di urutan paling atas array di bawah ini.
  * - tipe: 'berita' (muncul di grid Berita & Kegiatan) atau 'info' (muncul di sidebar Info Terbaru)
  * - gambar: path relatif dari root proyek (contoh: 'assets/images/berita/nama-foto.jpeg')

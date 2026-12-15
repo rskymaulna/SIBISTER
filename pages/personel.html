@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Personel — SIBISTER | Satpol PP Fakfak</title>
+    <title>Data Personel - SIBISTER</title>
     <link rel="icon" type="image/png" href="../assets/images/logos/logo-satpol-pp.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="../assets/css/style.css">
@@ -90,37 +90,37 @@
 <section class="module-section">
     <div class="container">
         <div class="module-header">
-            <h1><i class="fa-solid fa-users"></i> Data Personel Satpol PP Kabupaten Fakfak</h1>
-            <p>Ringkasan kekuatan kepegawaian publik (ASN &amp; P3K), pangkat/golongan, jabatan, serta pembagian regu operasional. Data sensitif pribadi disaring sesuai ketentuan keamanan informasi.</p>
+            <h1><i class="fa-solid fa-users"></i> Data Personel</h1>
+            <p>Ringkasan jumlah pegawai PNS, PPPK, PPNS, daftar pegawai publik, dan capaian kinerja Satpol PP Kabupaten Fakfak.</p>
         </div>
 
         <div class="kpi-grid">
             <div class="kpi-card">
                 <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
                 <div class="kpi-info">
-                    <h3 id="kpiTotal">272</h3>
-                    <p>Total Personel</p>
+                    <h3 id="kpiTotal">266</h3>
+                    <p>Total Pegawai</p>
                 </div>
             </div>
             <div class="kpi-card biru">
                 <div class="kpi-icon"><i class="fa-solid fa-id-badge"></i></div>
                 <div class="kpi-info">
-                    <h3 id="kpiASN">118</h3>
-                    <p>Status ASN</p>
+                    <h3 id="kpiPNS">120</h3>
+                    <p>PNS</p>
                 </div>
             </div>
             <div class="kpi-card hijau">
                 <div class="kpi-icon"><i class="fa-solid fa-user-check"></i></div>
                 <div class="kpi-info">
-                    <h3 id="kpiP3K">154</h3>
-                    <p>Status P3K</p>
+                    <h3 id="kpiPPPK">144</h3>
+                    <p id="kpiPPPKSub">PPPK (91 Penuh, 53 Paruh)</p>
                 </div>
             </div>
             <div class="kpi-card oranye">
-                <div class="kpi-icon"><i class="fa-solid fa-people-arrows"></i></div>
+                <div class="kpi-icon"><i class="fa-solid fa-gavel"></i></div>
                 <div class="kpi-info">
-                    <h3 id="kpiRegu">6</h3>
-                    <p>Regu &amp; Bidang Aktif</p>
+                    <h3 id="kpiPPNS">6</h3>
+                    <p>PPNS Aktif</p>
                 </div>
             </div>
         </div>
@@ -130,6 +130,48 @@
             <div class="chart-canvas-wrap">
                 <canvas id="chartStatus"></canvas>
             </div>
+        </div>
+
+        <div class="panel-box">
+            <h2><i class="fa-solid fa-address-book"></i> Daftar Pegawai Satpol PP Kabupaten Fakfak</h2>
+            <div class="privacy-note">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Demi perlindungan data pribadi, data sensitif (NIP, alamat, kontak, dan nomor SK) tidak ditampilkan pada halaman publik.</span>
+            </div>
+            <div class="filter-controls">
+                <input type="text" id="cariPegawai" placeholder="Cari nama, jabatan, golongan, atau pendidikan...">
+                <select id="filterStatusPegawai" aria-label="Filter status pegawai">
+                    <option value="">Semua Status</option>
+                    <option value="PNS">PNS</option>
+                    <option value="PPPK Penuh Waktu">PPPK Penuh Waktu</option>
+                    <option value="PPPK Paruh Waktu">PPPK Paruh Waktu</option>
+                    <option value="Lainnya">Lainnya</option>
+                </select>
+                <select id="filterPpnsPegawai" aria-label="Filter PPNS">
+                    <option value="">Semua Personel</option>
+                    <option value="ppns">PPNS Saja</option>
+                </select>
+            </div>
+            <div class="table-meta-bar">
+                <span id="pegawaiInfo">Menampilkan data pegawai...</span>
+                <span id="pegawaiPageInfo"></span>
+            </div>
+            <div class="data-table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Lengkap</th>
+                            <th>Status</th>
+                            <th>Golongan</th>
+                            <th>Pendidikan</th>
+                            <th>Jabatan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelPegawai"></tbody>
+                </table>
+            </div>
+            <div class="pagination-bar" id="pegawaiPagination"></div>
         </div>
 
         <div class="panel-box">
@@ -159,7 +201,7 @@
     <div class="container">
         <div class="footer-grid">
             <div class="footer-col">
-                <h4>SIBISTER — Satpol PP Fakfak</h4>
+                <h4>SIBISTER Satpol PP Fakfak</h4>
                 <p>Menegakkan Perda, Mewujudkan Ketertiban Umum</p>
                 <div class="social-links">
                     <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
@@ -192,33 +234,154 @@
             </div>
         </div>
         <div class="copyright">
-            © 2026 SIBISTER — Satuan Polisi Pamong Praja Kabupaten Fakfak. All Rights Reserved.
+            © 2026 SIBISTER Satpol PP Kabupaten Fakfak.
         </div>
     </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <script src="../assets/js/data/kinerja-data.js"></script>
+<script src="../assets/js/data/personel-data.js"></script>
 <script>
 (function () {
-    const ringkasan = window.SATPOL_DATA.personelRingkasan;
-    const kinerja = window.SATPOL_DATA.kinerja || [];
+    const pegawai = (window.SATPOL_DATA && window.SATPOL_DATA.pegawai) || [];
+    const kinerja = (window.SATPOL_DATA && window.SATPOL_DATA.kinerja) || [];
 
-    document.getElementById('kpiTotal').textContent = ringkasan.total;
-    document.getElementById('kpiASN').textContent = ringkasan.asn;
-    document.getElementById('kpiP3K').textContent = ringkasan.p3k;
-    document.getElementById('kpiRegu').textContent = ringkasan.regu;
+    const totalCount = pegawai.length;
+    const pnsCount = pegawai.filter(p => p.status === 'PNS').length;
+    const pppkPenuhCount = pegawai.filter(p => p.status === 'PPPK Penuh Waktu').length;
+    const pppkParuhCount = pegawai.filter(p => p.status === 'PPPK Paruh Waktu').length;
+    const lainnyaCount = pegawai.filter(p => p.status === 'Lainnya').length;
+    const ppnsCount = pegawai.filter(p => p.ppns).length;
+
+    document.getElementById('kpiTotal').textContent = totalCount;
+    document.getElementById('kpiPNS').textContent = pnsCount;
+    document.getElementById('kpiPPPK').textContent = pppkPenuhCount + pppkParuhCount;
+    document.getElementById('kpiPPPKSub').textContent = 'PPPK (' + pppkPenuhCount + ' Penuh, ' + pppkParuhCount + ' Paruh)';
+    document.getElementById('kpiPPNS').textContent = ppnsCount;
 
     if (typeof Chart !== 'undefined') {
         new Chart(document.getElementById('chartStatus'), {
             type: 'doughnut',
             data: {
-                labels: ['ASN', 'P3K'],
-                datasets: [{ data: [ringkasan.asn, ringkasan.p3k], backgroundColor: ['#0066cc', '#198754'] }]
+                labels: ['PNS', 'PPPK Penuh Waktu', 'PPPK Paruh Waktu', 'Lainnya'],
+                datasets: [{
+                    data: [pnsCount, pppkPenuhCount, pppkParuhCount, lainnyaCount],
+                    backgroundColor: ['#0066cc', '#198754', '#f59e0b', '#6c757d']
+                }]
             },
-            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom' } }
+            }
         });
     }
+
+    const PER_PAGE = 20;
+    let currentPage = 1;
+
+    function statusBadge(status) {
+        if (status === 'PNS') return '<span class="badge badge-info">PNS</span>';
+        if (status === 'PPPK Penuh Waktu') return '<span class="badge badge-success">PPPK Penuh Waktu</span>';
+        if (status === 'PPPK Paruh Waktu') return '<span class="badge badge-warning">PPPK Paruh Waktu</span>';
+        return '<span class="badge badge-neutral">Lainnya</span>';
+    }
+
+    function getFilteredPegawai() {
+        const q = document.getElementById('cariPegawai').value.trim().toLowerCase();
+        const st = document.getElementById('filterStatusPegawai').value;
+        const ppnsOnly = document.getElementById('filterPpnsPegawai').value === 'ppns';
+
+        return pegawai.filter(p => {
+            if (st && p.status !== st) return false;
+            if (ppnsOnly && !p.ppns) return false;
+            if (q) {
+                const hay = (p.nama + ' ' + p.jabatan + ' ' + p.golongan + ' ' + p.pendidikan + ' ' + p.status).toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
+        });
+    }
+
+    function renderPagination(totalPages) {
+        const wrap = document.getElementById('pegawaiPagination');
+        if (totalPages <= 1) {
+            wrap.innerHTML = '';
+            return;
+        }
+
+        const buttons = [];
+        buttons.push(`<button type="button" class="page-btn" data-page="${currentPage - 1}" ${currentPage === 1 ? 'disabled' : ''} aria-label="Sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>`);
+
+        const pages = [];
+        for (let i = 1; i <= totalPages; i++) {
+            if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                pages.push(i);
+            } else if (pages[pages.length - 1] !== '...') {
+                pages.push('...');
+            }
+        }
+
+        pages.forEach(p => {
+            if (p === '...') {
+                buttons.push('<span style="padding:0 4px;color:#888;">...</span>');
+            } else {
+                buttons.push(`<button type="button" class="page-btn ${p === currentPage ? 'active' : ''}" data-page="${p}">${p}</button>`);
+            }
+        });
+
+        buttons.push(`<button type="button" class="page-btn" data-page="${currentPage + 1}" ${currentPage === totalPages ? 'disabled' : ''} aria-label="Berikutnya"><i class="fa-solid fa-chevron-right"></i></button>`);
+        wrap.innerHTML = buttons.join('');
+
+        wrap.querySelectorAll('button[data-page]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = parseInt(btn.dataset.page, 10);
+                if (!isNaN(target) && target >= 1 && target <= totalPages) {
+                    currentPage = target;
+                    renderPegawai();
+                }
+            });
+        });
+    }
+
+    function renderPegawai() {
+        const filtered = getFilteredPegawai();
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const startIdx = (currentPage - 1) * PER_PAGE;
+        const slice = filtered.slice(startIdx, startIdx + PER_PAGE);
+
+        const infoEl = document.getElementById('pegawaiInfo');
+        const pageInfoEl = document.getElementById('pegawaiPageInfo');
+        if (total === 0) {
+            infoEl.textContent = 'Menampilkan 0 pegawai';
+            pageInfoEl.textContent = '';
+        } else {
+            infoEl.textContent = 'Menampilkan ' + (startIdx + 1) + ' - ' + (startIdx + slice.length) + ' dari ' + total + ' pegawai';
+            pageInfoEl.textContent = 'Halaman ' + currentPage + ' dari ' + totalPages;
+        }
+
+        document.getElementById('tabelPegawai').innerHTML = slice.length ? slice.map((p, idx) => `
+            <tr>
+                <td>${startIdx + idx + 1}</td>
+                <td><strong>${p.nama}</strong>${p.ppns ? '<span class="badge-ppns">PPNS</span>' : ''}</td>
+                <td>${statusBadge(p.status)}</td>
+                <td>${p.golongan}</td>
+                <td>${p.pendidikan}</td>
+                <td>${p.jabatan}</td>
+            </tr>
+        `).join('') : '<tr><td colspan="6" style="text-align:center;color:#888;">Data pegawai tidak ditemukan.</td></tr>';
+
+        renderPagination(totalPages);
+    }
+
+    document.getElementById('cariPegawai').addEventListener('input', () => { currentPage = 1; renderPegawai(); });
+    document.getElementById('filterStatusPegawai').addEventListener('change', () => { currentPage = 1; renderPegawai(); });
+    document.getElementById('filterPpnsPegawai').addEventListener('change', () => { currentPage = 1; renderPegawai(); });
+    renderPegawai();
 
     function renderKinerja() {
         const q = document.getElementById('cariKinerja').value.toLowerCase();

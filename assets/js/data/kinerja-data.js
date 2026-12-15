@@ -4,9 +4,15 @@
 window.SATPOL_DATA = window.SATPOL_DATA || {};
 
 window.SATPOL_DATA.personelRingkasan = {
-    total: 272,
-    asn: 118,
-    p3k: 154,
+    total: 266,
+    pns: 120,
+    pppk: 144,
+    pppkPenuh: 91,
+    pppkParuh: 53,
+    lainnya: 2,
+    ppns: 6,
+    asn: 120,
+    p3k: 144,
     regu: 6
 };
 

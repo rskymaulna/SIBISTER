@@ -3,6 +3,21 @@
  */
 window.SATPOL_DATA = window.SATPOL_DATA || {};
 
+window.SATPOL_DATA.daftarPerda = [
+    { nomor: 'Perda No. 12 Tahun 2021', tahun: '2021', judul: 'Pembentukan Produk Hukum Daerah', file: 'assets/docs/perda/PERDA No. 12 Tahun 2021 Tentang Pembentukan Produk Hukum Daerah.pdf' },
+    { nomor: 'Perda No. 7 Tahun 2021', tahun: '2021', judul: 'Kawasan Tanpa Rokok', file: 'assets/docs/perda/PERDA No. 7 Tahun 2021 Tentang Kawasan Tanpa Rokok.pdf' },
+    { nomor: 'Perda No. 6 Tahun 2021', tahun: '2021', judul: 'Penyelenggaraan Parkiran', file: 'assets/docs/perda/PERDA No. 6 Tahun 2021 Tentang Penyelenggaraan Parkiran.pdf' },
+    { nomor: 'Perda No. 2 Tahun 2021', tahun: '2021', judul: 'Penyelenggaraan Penanggulangan Bencana', file: 'assets/docs/perda/PERDA No. 2 Tahun 2021 Tentang Penyelenggaraan Penanggulangan Bencana.pdf' },
+    { nomor: 'Perda No. 1 Tahun 2020', tahun: '2020', judul: 'Pengelolaan Barang Milik Daerah', file: 'assets/docs/perda/PERDA No. 1 Tahun 2020 Tentang Pengelolaan Barang Milik Daerah.pdf' },
+    { nomor: 'Perda No. 4 Tahun 2018', tahun: '2018', judul: 'Penyelenggaraan Usaha Rumah Kos', file: 'assets/docs/perda/PERDA No. 4 Tahun 2018 Tentang Penyelangaraan Usaha Rumah Kos.pdf' },
+    { nomor: 'Perda No. 3 Tahun 2018', tahun: '2018', judul: 'Perlindungan dan Pengelolaan Lingkungan Hidup', file: 'assets/docs/perda/PERDA No. 3 Tahun 2018 Tentang Perlindungan Pengelolaan Lingkungan Hidup.pdf' },
+    { nomor: 'Perda No. 2 Tahun 2017', tahun: '2017', judul: 'Penataan dan Pemberdayaan Pedagang Kaki Lima', file: 'assets/docs/perda/PERDA No. 2 Tahun 2017 Tentang Penataan dan Pemberdayaan Pedagang Kaki Lima.pdf' },
+    { nomor: 'Perda No. 5 Tahun 2016', tahun: '2016', judul: 'Bangunan Gedung', file: 'assets/docs/perda/PERDA No. 5 Tahun 2016 Tentang Bangunan Gedung.pdf' },
+    { nomor: 'Perda No. 14 Tahun 2012', tahun: '2012', judul: 'Pembinaan dan Pengendalian Operasional Ojek', file: 'assets/docs/perda/PERDA No. 14 Tahun 2012 Tentang Pembinaan dan Pengendalian Operasional Ojek.pdf' },
+    { nomor: 'Perda No. 8 Tahun 2012', tahun: '2012', judul: 'Rencana Tata Ruang Wilayah Kabupaten Fakfak', file: 'assets/docs/perda/PERDA No. 8 Tahun 2012 Tentang Rencana Tata Ruang Wilayah Kab. Fakfak.pdf' },
+    { nomor: 'Perda No. 8 Tahun 1990', tahun: '1990', judul: 'Penyelenggaraan Kebersihan, Keindahan, Kesehatan, Keamanan dan Ketertiban', file: 'assets/docs/perda/PERDA No. 8 Tahun 1990 Tentang penyelenggaraan Kebersihan, keindahan, Kesehatan, Keamanan dan Ketertiban.pdf' }
+];
+
 window.SATPOL_DATA.penegakanPerda = [
     { tanggal: '24 Mei 2026', perda: 'Perda No. 01/2022', jenis: 'Pelanggaran PKL / Trotoar', lokasi: 'Jl. Dr. Salasa, Fakfak Tengah', tindakLanjut: 'Penertiban & Relokasi Persuasif', status: 'Selesai' },
     { tanggal: '19 Mei 2026', perda: 'Perda No. 05/2022', jenis: 'Pembuangan Sampah Liar', lokasi: 'Pasar Thumburuni, Fakfak', tindakLanjut: 'Teguran Tertulis & Pembinaan', status: 'Selesai' },
@@ -19,7 +34,7 @@ window.SATPOL_DATA.patroli = [
     { tanggal: '26 Nov 2026', waktu: '20:00 - 23:30 WIT', jenis: 'Rutin', rute: 'Pusat Kota – Wagom – Taman Satu Tungku Tiga Batu', regu: 'Regu II (Malam)', personel: 12, temuan: 'Situasi kondusif, dilakukan dialog kamtibmas bersama warga dan petugas jaga malam.', status: 'Dijadwalkan' },
     { tanggal: '25 Nov 2026', waktu: '14:00 - 17:00 WIT', jenis: 'Insidental', rute: 'Kampung Air Besar – Jalur Pipa Tirta Pala', regu: 'Unit Reaksi Cepat', personel: 10, temuan: 'Pengecekan pascapenertiban sambungan air ilegal; tidak ditemukan pelanggaran baru.', status: 'Selesai' },
     { tanggal: '24 Nov 2026', waktu: '09:00 - 13:00 WIT', jenis: 'Rutin', rute: 'Distrik Fakfak Utara – Area Perkantoran Pemda', regu: 'Regu III (Pengamanan)', personel: 12, temuan: 'Pengawasan disiplin fasilitas umum dan penertiban parkir liar di bahu jalan.', status: 'Selesai' },
-    { tanggal: '22 Nov 2026', waktu: '21:00 - 01:00 WIT', jenis: 'Insidental', rute: 'Gabungan TNI/Polri — Fakfak Tengah & Selatan', regu: 'Tim Gabungan', personel: 22, temuan: 'Patroli cipta kondisi akhir pekan; 1 kelompok remaja dibubarkan secara humanis.', status: 'Selesai' },
+    { tanggal: '22 Nov 2026', waktu: '21:00 - 01:00 WIT', jenis: 'Insidental', rute: 'Gabungan TNI/Polri - Fakfak Tengah & Selatan', regu: 'Tim Gabungan', personel: 22, temuan: 'Patroli cipta kondisi akhir pekan; 1 kelompok remaja dibubarkan secara humanis.', status: 'Selesai' },
     { tanggal: '20 Nov 2026', waktu: '08:30 - 12:00 WIT', jenis: 'Rutin', rute: 'Distrik Pariwari – Pasar Dulanpokpok', regu: 'Regu II (Pasar & Pelabuhan)', personel: 11, temuan: 'Penataan akses pintu masuk pasar dan edukasi kebersihan kepada pedagang.', status: 'Selesai' }
 ];
 

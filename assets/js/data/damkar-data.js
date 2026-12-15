@@ -31,8 +31,8 @@ window.SATPOL_DATA.damkar = {
         { tanggal: '18 Nov 2026', siap: '23 Personel', kondisi: 'Lengkap & Layak', alat: 'Siap Digunakan', mobil: '3 Unit Siap Operasional' }
     ],
     peta: [
-        { nama: 'Kejadian Kebakaran Rumah — Wagom', tanggal: '18 Mei 2026', lat: -2.9145, lng: 132.2872 },
-        { nama: 'Karhutla Ringan — Fakfak Timur', tanggal: '29 Apr 2026', lat: -2.9210, lng: 132.3160 },
-        { nama: 'Kebakaran Kios — Pasar Thumburuni', tanggal: '12 Apr 2026', lat: -2.9265, lng: 132.2975 }
+        { nama: 'Kejadian Kebakaran Rumah - Wagom', tanggal: '18 Mei 2026', lat: -2.9145, lng: 132.2872 },
+        { nama: 'Karhutla Ringan - Fakfak Timur', tanggal: '29 Apr 2026', lat: -2.9210, lng: 132.3160 },
+        { nama: 'Kebakaran Kios - Pasar Thumburuni', tanggal: '12 Apr 2026', lat: -2.9265, lng: 132.2975 }
     ]
 };

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Penegakan & Informasi Perda — SIBISTER | Satpol PP Fakfak</title>
+    <title>Informasi Perda - SIBISTER</title>
     <link rel="icon" type="image/png" href="../assets/images/logos/logo-satpol-pp.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="../assets/css/style.css">
@@ -145,43 +145,28 @@
         </section>
 
         <section id="daftar-perda" class="perda-section">
-            <h3>Daftar Peraturan Daerah yang Ditegakkan</h3>
-            <table class="perda-list">
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Nomor & Tahun Perda</th>
-                        <th>Judul Peraturan Daerah</th>
-                        <th>Unduh</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>Perda No. 01 Tahun 2022</td>
-                        <td>Ketertiban Umum dan Ketenteraman Masyarakat</td>
-                        <td><a href="../assets/docs/perda/perda-01-2022.pdf" class="btn-unduh">Unduh PDF</a></td>
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td>Perda No. 05 Tahun 2022</td>
-                        <td>Pengelolaan Kebersihan dan Lingkungan Hidup</td>
-                        <td><a href="../assets/docs/perda/perda-05-2022.pdf" class="btn-unduh">Unduh PDF</a></td>
-                    </tr>
-                    <tr>
-                        <td>3</td>
-                        <td>Perda No. 03 Tahun 2023</td>
-                        <td>Pengendalian Perdagangan dan Pelaku Usaha</td>
-                        <td><a href="../assets/docs/perda/perda-03-2023.pdf" class="btn-unduh">Unduh PDF</a></td>
-                    </tr>
-                    <tr>
-                        <td>4</td>
-                        <td>Perda No. 08 Tahun 2023</td>
-                        <td>Penyelenggaraan Ketertiban Bangunan dan Izin</td>
-                        <td><a href="../assets/docs/perda/perda-08-2023.pdf" class="btn-unduh">Unduh PDF</a></td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="panel-box">
+                <h2><i class="fa-solid fa-file-pdf"></i> Daftar Peraturan Daerah Kabupaten Fakfak</h2>
+                <div class="filter-controls">
+                    <input type="text" id="cariDaftarPerda" placeholder="Cari nomor atau judul Peraturan Daerah...">
+                    <select id="filterTahunPerda">
+                        <option value="">Semua Tahun</option>
+                    </select>
+                </div>
+                <div class="data-table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nomor &amp; Tahun Perda</th>
+                                <th>Judul Peraturan Daerah</th>
+                                <th>Dokumen</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelDaftarPerda"></tbody>
+                    </table>
+                </div>
+            </div>
         </section>
 
         <section id="sosialisasi-perda" class="perda-section">
@@ -219,11 +204,11 @@
             <p>Penegakan Peraturan Daerah dilaksanakan melalui tahapan-tahapan berikut:</p>
             
             <ol style="margin: 15px 0 15px 25px;">
-                <li><strong>Pembinaan & Sosialisasi</strong> — Pemberian pemahaman kepada masyarakat sebelum penindakan</li>
-                <li><strong>Peringatan Lisan/Tertulis</strong> — Teguran pertama kepada pelanggar</li>
-                <li><strong>Pembinaan Khusus</strong> — Bimbingan kepada yang melakukan pelanggaran</li>
-                <li><strong>Tindakan Penertiban</strong> — Pengamanan dan penertiban sesuai kewenangan</li>
-                <li><strong>Penanganan Pelanggaran</strong> — Proses hukum/sanksi administratif sesuai ketentuan</li>
+                <li><strong>Pembinaan & Sosialisasi</strong>: Pemberian pemahaman kepada masyarakat sebelum penindakan</li>
+                <li><strong>Peringatan Lisan/Tertulis</strong>: Teguran pertama kepada pelanggar</li>
+                <li><strong>Pembinaan Khusus</strong>: Bimbingan kepada yang melakukan pelanggaran</li>
+                <li><strong>Tindakan Penertiban</strong>: Pengamanan dan penertiban sesuai kewenangan</li>
+                <li><strong>Penanganan Pelanggaran</strong>: Proses hukum/sanksi administratif sesuai ketentuan</li>
             </ol>
 
             <div class="info-box">
@@ -237,8 +222,8 @@
     <footer>
         <div class="footer-content">
             <div>
-                <h4>SIBISTER — Satpol PP Fakfak</h4>
-                <p>Jl. Poros Fakfak — Kramat, Fakfak, Papua Barat Daya</p>
+                <h4>SIBISTER Satpol PP Fakfak</h4>
+                <p>Jl. Poros Fakfak - Kramat, Fakfak, Papua Barat Daya</p>
             </div>
             <div>
                 <h4>Kontak</h4>
@@ -246,13 +231,57 @@
             </div>
         </div>
         <div class="copyright">
-            <p>&copy; 2026 SIBISTER — Satuan Polisi Pamong Praja Kabupaten Fakfak. Semua Hak Dilindungi.</p>
+            <p>&copy; 2026 SIBISTER Satpol PP Kabupaten Fakfak.</p>
         </div>
     </footer>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="../assets/js/data/beranda-data.js"></script>
 <script src="../assets/js/data/operasional-data.js"></script>
 <script>
 (function () {
+    const daftarPerda = window.SATPOL_DATA.daftarPerda || [];
+    const tahunSel = document.getElementById('filterTahunPerda');
+    [...new Set(daftarPerda.map(p => p.tahun))].forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t;
+        opt.textContent = 'Tahun ' + t;
+        tahunSel.appendChild(opt);
+    });
+
+    function renderDaftarPerda() {
+        const q = (document.getElementById('cariDaftarPerda').value || '').toLowerCase();
+        const th = tahunSel.value;
+        const filtered = daftarPerda.filter(p =>
+            (!th || p.tahun === th) &&
+            (!q || `${p.nomor} ${p.judul} ${p.tahun}`.toLowerCase().includes(q))
+        );
+
+        document.getElementById('tabelDaftarPerda').innerHTML = filtered.length ? filtered.map((p, i) => {
+            const url = encodeURI(window.SATPOL_ASSET(p.file));
+            return `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td><strong>${p.nomor}</strong></td>
+                    <td>${p.judul}</td>
+                    <td>
+                        <div class="perda-actions">
+                            <a href="${url}" target="_blank" rel="noopener noreferrer" class="btn-lihat" title="Lihat PDF di tab baru">
+                                <i class="fa-solid fa-eye"></i> Lihat
+                            </a>
+                            <a href="${url}" download class="btn-unduh" title="Unduh dokumen PDF">
+                                <i class="fa-solid fa-download"></i> Unduh
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }).join('') : '<tr><td colspan="4" style="text-align:center;color:#888;">Peraturan Daerah tidak ditemukan.</td></tr>';
+    }
+
+    document.getElementById('cariDaftarPerda').addEventListener('input', renderDaftarPerda);
+    tahunSel.addEventListener('change', renderDaftarPerda);
+    renderDaftarPerda();
+
     const kasus = window.SATPOL_DATA.penegakanPerda;
     const selesai = kasus.filter(x => x.status === 'Selesai').length;
     const proses = kasus.filter(x => x.status === 'Diproses').length;

@@ -3,6 +3,20 @@
  */
 window.SATPOL_DATA = window.SATPOL_DATA || {};
 
+window.SATPOL_DATA.pejabatStruktural = [
+    { nama: 'Anggelina Sirfefa, SSTP, M.Si', jabatan: 'Kepala Satuan Polisi Pamong Praja', golongan: 'IV/b - Pembina Tingkat I' },
+    { nama: 'Nerius Kabes, S.AP', jabatan: 'Sekretaris Satuan Polisi Pamong Praja', golongan: 'IV/b - Pembina Tingkat I' },
+    { nama: 'La Hamid, S.Sos', jabatan: 'Kepala Bidang Penegakan Perda', golongan: 'IV/a - Pembina' },
+    { nama: 'Syaiful Anwar Suaeri, S.STP.', jabatan: 'Kepala Bidang Ketentraman dan Ketertiban Umum', golongan: 'III/d - Penata Tingkat I' },
+    { nama: 'Mohamad Ramli Ugar, S.Sos', jabatan: 'Kepala Seksi Hubungan Antar Lembaga', golongan: 'III/d - Penata Tingkat I' },
+    { nama: 'Mimin Iba, SH', jabatan: 'Kepala Sub Bagian Umum', golongan: 'III/d - Penata Tingkat I' },
+    { nama: 'Guntar, S.SOS, M.M.', jabatan: 'Kepala Seksi Operasional dan Pengendalian', golongan: 'III/d - Penata Tingkat I' },
+    { nama: 'Haris Rumakur, S.Sos', jabatan: 'Kepala Seksi Bimbingan dan Penyuluhan', golongan: 'III/c - Penata' },
+    { nama: 'Sitti Maimuna F, S.E.', jabatan: 'Kepala Sub Bagian Perencanaan dan Pelaporan', golongan: 'III/c - Penata' },
+    { nama: 'Rajal Niulain, S.Sos', jabatan: 'Kepala Seksi Ketertiban Umum', golongan: 'III/c - Penata' },
+    { nama: 'Abdul Razak Pauspaus, S.IP', jabatan: 'Kepala Seksi Pembinaan Satlinmas dan Pemadam Kebakaran', golongan: 'III/b - Penata Muda Tingkat I' }
+];
+
 window.SATPOL_DATA.beforeAfter = [
     {
         id: 'ba-01',
