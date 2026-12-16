@@ -8,7 +8,6 @@ window.SATPOL_DATA.daftarPerda = [
     { nomor: 'Perda No. 7 Tahun 2021', tahun: '2021', judul: 'Kawasan Tanpa Rokok', file: 'assets/docs/perda/PERDA No. 7 Tahun 2021 Tentang Kawasan Tanpa Rokok.pdf' },
     { nomor: 'Perda No. 6 Tahun 2021', tahun: '2021', judul: 'Penyelenggaraan Parkiran', file: 'assets/docs/perda/PERDA No. 6 Tahun 2021 Tentang Penyelenggaraan Parkiran.pdf' },
     { nomor: 'Perda No. 2 Tahun 2021', tahun: '2021', judul: 'Penyelenggaraan Penanggulangan Bencana', file: 'assets/docs/perda/PERDA No. 2 Tahun 2021 Tentang Penyelenggaraan Penanggulangan Bencana.pdf' },
-    { nomor: 'Perda No. 1 Tahun 2020', tahun: '2020', judul: 'Pengelolaan Barang Milik Daerah', file: 'assets/docs/perda/PERDA No. 1 Tahun 2020 Tentang Pengelolaan Barang Milik Daerah.pdf' },
     { nomor: 'Perda No. 4 Tahun 2018', tahun: '2018', judul: 'Penyelenggaraan Usaha Rumah Kos', file: 'assets/docs/perda/PERDA No. 4 Tahun 2018 Tentang Penyelangaraan Usaha Rumah Kos.pdf' },
     { nomor: 'Perda No. 3 Tahun 2018', tahun: '2018', judul: 'Perlindungan dan Pengelolaan Lingkungan Hidup', file: 'assets/docs/perda/PERDA No. 3 Tahun 2018 Tentang Perlindungan Pengelolaan Lingkungan Hidup.pdf' },
     { nomor: 'Perda No. 2 Tahun 2017', tahun: '2017', judul: 'Penataan dan Pemberdayaan Pedagang Kaki Lima', file: 'assets/docs/perda/PERDA No. 2 Tahun 2017 Tentang Penataan dan Pemberdayaan Pedagang Kaki Lima.pdf' },

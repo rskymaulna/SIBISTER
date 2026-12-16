@@ -763,6 +763,9 @@ nav {
     border-left: 4px solid var(--merah);
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
 }
 
 .stat-card:hover {

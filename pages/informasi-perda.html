@@ -86,60 +86,14 @@
     <main class="container">
         <div class="page-title">
             <h2>PENEGAKAN &amp; INFORMASI PERATURAN DAERAH</h2>
-            <p>Statistik penindakan pelanggaran Perda, rincian tindak lanjut, serta daftar Peraturan Daerah Kabupaten Fakfak</p>
+            <p>Statistik penindakan pelanggaran Perda, daftar Peraturan Daerah, dan mekanisme penegakan di Kabupaten Fakfak</p>
         </div>
 
         <section class="perda-section">
-            <div class="kpi-grid">
-                <div class="kpi-card">
-                    <div class="kpi-icon"><i class="fa-solid fa-scale-balanced"></i></div>
-                    <div class="kpi-info"><h3 id="kpiPerdaTotal">0</h3><p>Total Kasus Pelanggaran</p></div>
-                </div>
-                <div class="kpi-card hijau">
-                    <div class="kpi-icon"><i class="fa-solid fa-circle-check"></i></div>
-                    <div class="kpi-info"><h3 id="kpiPerdaSelesai">0</h3><p>Selesai Ditindaklanjuti</p></div>
-                </div>
-                <div class="kpi-card biru">
-                    <div class="kpi-icon"><i class="fa-solid fa-spinner"></i></div>
-                    <div class="kpi-info"><h3 id="kpiPerdaProses">0</h3><p>Dalam Proses</p></div>
-                </div>
-                <div class="kpi-card oranye">
-                    <div class="kpi-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
-                    <div class="kpi-info"><h3 id="kpiPerdaPeringatan">0</h3><p>Tahap Peringatan</p></div>
-                </div>
-            </div>
-
             <div class="panel-box">
                 <h2><i class="fa-solid fa-chart-bar"></i> Statistik Penegakan Perda Berdasarkan Status</h2>
                 <div class="chart-canvas-wrap" style="height:240px;">
                     <canvas id="chartPerda"></canvas>
-                </div>
-            </div>
-
-            <div class="panel-box">
-                <h2><i class="fa-solid fa-clipboard-list"></i> Rincian Kasus Penegakan Perda</h2>
-                <div class="filter-controls">
-                    <input type="text" id="cariKasusPerda" placeholder="Cari jenis pelanggaran, lokasi, atau nomor Perda...">
-                    <select id="filterStatusPerda">
-                        <option value="">Semua Status</option>
-                        <option value="Selesai">Selesai</option>
-                        <option value="Diproses">Diproses</option>
-                        <option value="Peringatan">Peringatan</option>
-                    </select>
-                </div>
-                <div class="data-table-wrap">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Tanggal</th>
-                                <th>Jenis Pelanggaran &amp; Perda</th>
-                                <th>Lokasi Kejadian</th>
-                                <th>Bentuk Tindak Lanjut</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tabelKasusPerda"></tbody>
-                    </table>
                 </div>
             </div>
         </section>
@@ -169,36 +123,6 @@
             </div>
         </section>
 
-        <section id="sosialisasi-perda" class="perda-section">
-            <h3>Jadwal Sosialisasi Perda</h3>
-            <p>Sosialisasi Peraturan Daerah dilaksanakan secara berkala di berbagai wilayah Kabupaten Fakfak. Masyarakat diundang untuk hadir dan memahami ketentuan yang berlaku.</p>
-            
-            <table class="perda-list" style="margin-top: 15px;">
-                <thead>
-                    <tr>
-                        <th>Tanggal</th>
-                        <th>Tempat</th>
-                        <th>Materi</th>
-                        <th>Keterangan</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>20 September 2026</td>
-                        <td>Aula Kantor Bupati Fakfak</td>
-                        <td>Perda Ketertiban Umum</td>
-                        <td>Terbuka untuk Umum</td>
-                    </tr>
-                    <tr>
-                        <td>27 September 2026</td>
-                        <td>Kecamatan Kokas</td>
-                        <td>Perda Lingkungan Hidup</td>
-                        <td>Undangan Perangkat Desa & Tokoh Masyarakat</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
         <section id="mekanisme-penegakan" class="perda-section">
             <h3>Mekanisme Penegakan Perda</h3>
             <p>Penegakan Peraturan Daerah dilaksanakan melalui tahapan-tahapan berikut:</p>
@@ -219,21 +143,50 @@
     </main>
 
     <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div>
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
                 <h4>SIBISTER Satpol PP Fakfak</h4>
-                <p>Jl. Poros Fakfak - Kramat, Fakfak, Papua Barat Daya</p>
+                <p>Menegakkan Perda, Mewujudkan Ketertiban Umum</p>
+                <div class="social-links">
+                    <a href="https://wa.me/628214961734" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://www.facebook.com/share/1UM96vDc8X/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/satpolppkab.fakfak?utm_source=ig_web_button_share_sheet&amp;bqrl=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                </div>
             </div>
-            <div>
-                <h4>Kontak</h4>
-                <p><i class="fa-solid fa-phone"></i> (0956) xxxxxx<br><i class="fa-solid fa-envelope"></i> satpolpp@fakfakkab.go.id</p>
+            <div class="footer-col">
+                <h4>Tautan Cepat</h4>
+                <ul>
+                    <li><a href="../index.html">Beranda</a></li>
+                    <li><a href="profil.html">Profil</a></li>
+                    <li><a href="berita.html">Berita</a></li>
+                    <li><a href="galeri.html">Galeri</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Layanan</h4>
+                <ul>
+                    <li><a href="informasi-perda.html">Informasi Perda</a></li>
+                    <li><a href="pengaduan.html">Pengaduan</a></li>
+                    <li><a href="kontak.html">Kontak</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Kontak Kami</h4>
+                <div class="kontak-info">
+                    <p><i class="fa-solid fa-location-dot" style="color:var(--kuning);width:18px;"></i> Jl. Jenderal Sudirman, Wagom Utara, Distrik Fakfak, Kabupaten Fakfak, Papua Bar. 98611, Indonesia</p>
+                    <p><i class="fa-brands fa-whatsapp" style="color:var(--kuning);width:18px;"></i> <a href="https://wa.me/628214961734" target="_blank" rel="noopener noreferrer" style="color:#fff;">+62 821 4961 734</a></p>
+                    <p><i class="fa-solid fa-envelope" style="color:var(--kuning);width:18px;"></i> satpolpp@fakfakkab.go.id</p>
+                </div>
+                <p class="fakfak-membara"><strong>SIBISTER Satpol PP Fakfak</strong></p>
             </div>
         </div>
         <div class="copyright">
-            <p>&copy; 2026 SIBISTER Satpol PP Kabupaten Fakfak.</p>
+            © 2026 SIBISTER Satpol PP Kabupaten Fakfak.
         </div>
-    </footer>
+    </div>
+</footer>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <script src="../assets/js/data/beranda-data.js"></script>
 <script src="../assets/js/data/operasional-data.js"></script>
@@ -282,15 +235,10 @@
     tahunSel.addEventListener('change', renderDaftarPerda);
     renderDaftarPerda();
 
-    const kasus = window.SATPOL_DATA.penegakanPerda;
+    const kasus = window.SATPOL_DATA.penegakanPerda || [];
     const selesai = kasus.filter(x => x.status === 'Selesai').length;
     const proses = kasus.filter(x => x.status === 'Diproses').length;
     const peringatan = kasus.filter(x => x.status === 'Peringatan').length;
-
-    document.getElementById('kpiPerdaTotal').textContent = kasus.length;
-    document.getElementById('kpiPerdaSelesai').textContent = selesai;
-    document.getElementById('kpiPerdaProses').textContent = proses;
-    document.getElementById('kpiPerdaPeringatan').textContent = peringatan;
 
     if (typeof Chart !== 'undefined') {
         new Chart(document.getElementById('chartPerda'), {
@@ -302,31 +250,6 @@
             options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
         });
     }
-
-    function badge(s) {
-        if (s === 'Selesai') return 'badge-success';
-        if (s === 'Diproses') return 'badge-info';
-        return 'badge-warning';
-    }
-
-    function render() {
-        const q = document.getElementById('cariKasusPerda').value.toLowerCase();
-        const st = document.getElementById('filterStatusPerda').value;
-        const filtered = kasus.filter(k => (!st || k.status === st) && (!q || `${k.jenis} ${k.perda} ${k.lokasi} ${k.tindakLanjut}`.toLowerCase().includes(q)));
-        document.getElementById('tabelKasusPerda').innerHTML = filtered.length ? filtered.map(k => `
-            <tr>
-                <td>${k.tanggal}</td>
-                <td><strong>${k.jenis}</strong><br><small style="color:#666;">${k.perda}</small></td>
-                <td>${k.lokasi}</td>
-                <td>${k.tindakLanjut}</td>
-                <td><span class="badge ${badge(k.status)}">${k.status}</span></td>
-            </tr>
-        `).join('') : '<tr><td colspan="5" style="text-align:center;color:#888;">Data pelanggaran tidak ditemukan.</td></tr>';
-    }
-
-    document.getElementById('cariKasusPerda').addEventListener('input', render);
-    document.getElementById('filterStatusPerda').addEventListener('change', render);
-    render();
 })();
 </script>
 <script src="../assets/js/topbar-clock.js" defer></script>

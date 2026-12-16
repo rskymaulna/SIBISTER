@@ -126,18 +126,17 @@
         <!-- === VISI & MISI === -->
         <div class="tab-pane" id="visi-misi">
             <h2>Visi</h2>
-            <div class="visi-box">
-                "Terwujudnya Satpol PP yang <strong>Profesional, Responsif, dan Berintegritas</strong> dalam Menegakkan Peraturan Daerah demi Terciptanya Ketertiban Umum dan Ketenteraman Masyarakat di Kabupaten Fakfak"
+            <div class="visi-box" id="visiText">
+                "Terwujudnya Kabupaten Fakfak yang <strong>Mandiri, Sejahtera, Aman, dan Berdaya Saing Berlandaskan Keberagaman</strong>"
             </div>
 
             <h2>Misi</h2>
-            <ul class="misi-list">
-                <li>Meningkatkan kualitas Sumber Daya Manusia (SDM) aparatur Satpol PP melalui pendidikan dan pelatihan berkelanjutan.</li>
-                <li>Menegakkan Peraturan Daerah dan Peraturan Bupati secara konsisten, adil, dan transparan.</li>
-                <li>Meningkatkan pelayanan dan perlindungan kepada masyarakat dalam rangka menjamin ketentraman dan ketertiban umum.</li>
-                <li>Membangun sinergitas dan kerjasama dengan Kepolisian, TNI, serta instansi terkait lainnya.</li>
-                <li>Meningkatkan sarana dan prasarana penunjang tugas demi kinerja yang optimal.</li>
-                <li>Melaksanakan pembinaan dan pengawasan terhadap penyelenggaraan ketertiban umum dan ketenteraman masyarakat.</li>
+            <ul class="misi-list" id="misiList">
+                <li>Mewujudkan tata kelola pemerintahan yang baik, bersih, efektif, akuntabel, transparan, dan demokratis.</li>
+                <li>Mendorong kemandirian ekonomi daerah melalui pengelolaan potensi sumber daya alam lokal dan penguatan ekonomi kerakyatan.</li>
+                <li>Meningkatkan kualitas sumber daya manusia (SDM) melalui pelayanan dasar pendidikan, kesehatan, dan pemberdayaan masyarakat.</li>
+                <li>Membangun infrastruktur yang merata dan berkelanjutan untuk mendukung konektivitas dan aktivitas masyarakat.</li>
+                <li>Melestarikan lingkungan hidup serta memperkuat nilai budaya dan kearifan lokal masyarakat Kabupaten Fakfak.</li>
             </ul>
 
             <h2>Nilai-Nilai Organisasi</h2>
@@ -211,10 +210,9 @@
                 <h4>SIBISTER Satpol PP Fakfak</h4>
                 <p>Menegakkan Perda, Mewujudkan Ketertiban Umum</p>
                 <div class="social-links">
-                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                    <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="https://wa.me/628214961734" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://www.facebook.com/share/1UM96vDc8X/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/satpolppkab.fakfak?utm_source=ig_web_button_share_sheet&amp;bqrl=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
                 </div>
             </div>
             <div class="footer-col">
@@ -222,21 +220,25 @@
                 <ul>
                     <li><a href="../index.html">Beranda</a></li>
                     <li><a href="profil.html">Profil</a></li>
-                    <li><a href="#">Berita</a></li>
-                    <li><a href="#">Kegiatan</a></li>
+                    <li><a href="berita.html">Berita</a></li>
+                    <li><a href="galeri.html">Galeri</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <h4>Layanan</h4>
                 <ul>
-                    <li><a href="#">Informasi Perda</a></li>
-                    <li><a href="#">Pengaduan</a></li>
-                    <li><a href="#">Kontak</a></li>
+                    <li><a href="informasi-perda.html">Informasi Perda</a></li>
+                    <li><a href="pengaduan.html">Pengaduan</a></li>
+                    <li><a href="kontak.html">Kontak</a></li>
                 </ul>
             </div>
             <div class="footer-col">
-                <h4>Media Sosial</h4>
-                <p>Ikuti kami di media sosial</p>
+                <h4>Kontak Kami</h4>
+                <div class="kontak-info">
+                    <p><i class="fa-solid fa-location-dot" style="color:var(--kuning);width:18px;"></i> Jl. Jenderal Sudirman, Wagom Utara, Distrik Fakfak, Kabupaten Fakfak, Papua Bar. 98611, Indonesia</p>
+                    <p><i class="fa-brands fa-whatsapp" style="color:var(--kuning);width:18px;"></i> <a href="https://wa.me/628214961734" target="_blank" rel="noopener noreferrer" style="color:#fff;">+62 821 4961 734</a></p>
+                    <p><i class="fa-solid fa-envelope" style="color:var(--kuning);width:18px;"></i> satpolpp@fakfakkab.go.id</p>
+                </div>
                 <p class="fakfak-membara"><strong>SIBISTER Satpol PP Fakfak</strong></p>
             </div>
         </div>
@@ -266,6 +268,14 @@ function openTab(evt, tabName) {
 }
 
 (function () {
+    const vm = window.SATPOL_DATA && window.SATPOL_DATA.visiMisi;
+    if (vm) {
+        const visiEl = document.getElementById('visiText');
+        const misiEl = document.getElementById('misiList');
+        if (visiEl) visiEl.textContent = '"' + vm.visi + '"';
+        if (misiEl && vm.misi) misiEl.innerHTML = vm.misi.map(m => `<li>${m}</li>`).join('');
+    }
+
     const pejabatEl = document.getElementById('pejabatGrid');
     const pejabatList = (window.SATPOL_DATA && window.SATPOL_DATA.pejabatStruktural) || [];
     if (pejabatEl && pejabatList.length) {

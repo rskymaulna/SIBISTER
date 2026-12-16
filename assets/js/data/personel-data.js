@@ -12,11 +12,11 @@ window.SATPOL_DATA = window.SATPOL_DATA || {};
 window.SATPOL_DATA.pegawai = [
     // === PNS (1 - 120) ===
     { no: 1, nama: 'ANGGELINA SIRFEFA, SSTP, M.Si', status: 'PNS', ppns: true, golongan: 'IV/b / Pembina Tingkat I', pendidikan: 'PASCA SARJANA (S2)', jenisJabatan: 'Struktural', jabatan: 'Kepala Satuan Polisi Pamong Praja Kabupaten Fakfak' },
-    { no: 2, nama: 'NERIUS KABES, S.AP', status: 'PNS', ppns: true, golongan: 'IV/b / Pembina Tingkat I', pendidikan: 'SARJANA (S1)', jenisJabatan: 'Struktural', jabatan: 'Sekretaris Satuan Polisi Pamong Praja' },
+    { no: 2, nama: 'NERIUS KABES, S.AP', status: 'PNS', ppns: false, golongan: 'IV/b / Pembina Tingkat I', pendidikan: 'SARJANA (S1)', jenisJabatan: 'Struktural', jabatan: 'Sekretaris Satuan Polisi Pamong Praja' },
     { no: 3, nama: 'LA HAMID, S.Sos', status: 'PNS', ppns: true, golongan: 'IV/a / Pembina', pendidikan: 'SARJANA (S1)', jenisJabatan: 'Struktural', jabatan: 'Kepala Bidang Penegakan Perda' },
-    { no: 4, nama: 'SYAIFUL ANWAR SUAERI, S.STP.', status: 'PNS', ppns: true, golongan: 'III/d / Penata Tingkat I', pendidikan: 'DIPLOMA IV', jenisJabatan: 'Struktural', jabatan: 'Kepala Bidang Ketentraman dan Ketertiban Umum' },
+    { no: 4, nama: 'SYAIFUL ANWAR SUAERI, S.STP.', status: 'PNS', ppns: false, golongan: 'III/d / Penata Tingkat I', pendidikan: 'DIPLOMA IV', jenisJabatan: 'Struktural', jabatan: 'Kepala Bidang Ketentraman dan Ketertiban Umum' },
     { no: 5, nama: 'MOHAMAD RAMLI UGAR, S.Sos', status: 'PNS', ppns: false, golongan: 'III/d / Penata Tingkat I', pendidikan: 'SARJANA (S1)', jenisJabatan: 'Struktural', jabatan: 'Kepala Seksi Hubungan Antar Lembaga' },
-    { no: 6, nama: 'MIMIN IBA, SH', status: 'PNS', ppns: true, golongan: 'III/d / Penata Tingkat I', pendidikan: 'SARJANA (S1)', jenisJabatan: 'Struktural', jabatan: 'Kepala Sub Bagian Umum' },
+    { no: 6, nama: 'MIMIN IBA, SH', status: 'PNS', ppns: false, golongan: 'III/d / Penata Tingkat I', pendidikan: 'SARJANA (S1)', jenisJabatan: 'Struktural', jabatan: 'Kepala Sub Bagian Umum' },
     { no: 7, nama: 'GUNTAR, S.SOS, M.M.', status: 'PNS', ppns: true, golongan: 'III/d / Penata Tingkat I', pendidikan: 'PASCA SARJANA (S2)', jenisJabatan: 'Struktural', jabatan: 'Kepala Seksi Operasional dan Pengendalian' },
     { no: 8, nama: 'HARIS RUMAKUR, S.Sos', status: 'PNS', ppns: false, golongan: 'III/c / Penata', pendidikan: 'SARJANA (S1)', jenisJabatan: 'Struktural', jabatan: 'Kepala Seksi Bimbingan dan Penyuluhan' },
     { no: 9, nama: 'SITTI MAIMUNA F, S.E.', status: 'PNS', ppns: false, golongan: 'III/c / Penata', pendidikan: 'SARJANA (S1)', jenisJabatan: 'Struktural', jabatan: 'Kepala Sub Bagian Perencanaan dan Pelaporan' },

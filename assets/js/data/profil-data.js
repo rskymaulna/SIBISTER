@@ -3,6 +3,17 @@
  */
 window.SATPOL_DATA = window.SATPOL_DATA || {};
 
+window.SATPOL_DATA.visiMisi = {
+    visi: 'Terwujudnya Kabupaten Fakfak yang Mandiri, Sejahtera, Aman, dan Berdaya Saing Berlandaskan Keberagaman',
+    misi: [
+        'Mewujudkan tata kelola pemerintahan yang baik, bersih, efektif, akuntabel, transparan, dan demokratis.',
+        'Mendorong kemandirian ekonomi daerah melalui pengelolaan potensi sumber daya alam lokal dan penguatan ekonomi kerakyatan.',
+        'Meningkatkan kualitas sumber daya manusia (SDM) melalui pelayanan dasar pendidikan, kesehatan, dan pemberdayaan masyarakat.',
+        'Membangun infrastruktur yang merata dan berkelanjutan untuk mendukung konektivitas dan aktivitas masyarakat.',
+        'Melestarikan lingkungan hidup serta memperkuat nilai budaya dan kearifan lokal masyarakat Kabupaten Fakfak.'
+    ]
+};
+
 window.SATPOL_DATA.pejabatStruktural = [
     { nama: 'Anggelina Sirfefa, SSTP, M.Si', jabatan: 'Kepala Satuan Polisi Pamong Praja', golongan: 'IV/b - Pembina Tingkat I' },
     { nama: 'Nerius Kabes, S.AP', jabatan: 'Sekretaris Satuan Polisi Pamong Praja', golongan: 'IV/b - Pembina Tingkat I' },

@@ -10,7 +10,7 @@ window.SATPOL_DATA.personelRingkasan = {
     pppkPenuh: 91,
     pppkParuh: 53,
     lainnya: 2,
-    ppns: 6,
+    ppns: 3,
     asn: 120,
     p3k: 144,
     regu: 6
